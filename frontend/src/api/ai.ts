@@ -1,19 +1,34 @@
 import api from './client';
 import type { AiAnalysis, AiRecommendation } from './types';
 
-// Le site n'appelle JAMAIS le service Python directement : il passe par Spring Boot (/api/ai/...).
-
-/** Suggestion de catégorie / type de panne / priorité à partir de la description (Gemini côté serveur, ou mots-clés si aucune clé n'est configurée). */
 export const analyzeDescription = async (description: string, equipementId?: number): Promise<AiAnalysis> =>
   (await api.post<AiAnalysis>('/ai/analyze', { description, equipementId })).data;
 
-export type ChatMessage = { role: 'user' | 'model'; text: string };
-export type ChatReply = { reply: string; source: 'gemini' | 'hors-ligne' };
-
-/** Assistant de discussion (Gemini côté serveur). */
-export const chatWithAssistant = async (messages: ChatMessage[]): Promise<ChatReply> =>
-  (await api.post<ChatReply>('/ai/chat', { messages })).data;
-
-/** Recommandation réparer / surveiller / remplacer pour un équipement (administrateur). */
 export const recommendReplacement = async (equipementId: number): Promise<AiRecommendation> =>
   (await api.post<AiRecommendation>('/ai/recommend-replacement', { equipementId })).data;
+
+export interface ModeleInfo {
+  nbExemples: number;
+  entraineLe: string;
+  evaluation: { precisionCategorie: number; precisionPriorite: number; plis: number } | null;
+  categories: string[];
+  algorithme: string;
+  ajoutes?: number;
+  comparaison?: Record<'categorie' | 'priorite', Record<string, number>>;
+  meilleur?: Record<'categorie' | 'priorite', string>;
+}
+
+export interface ChatReponse {
+  reponse: string;
+  lien?: string | null;
+  libelle?: string | null;
+  intention?: string | null;
+  confiance?: number;
+}
+
+export const envoyerChat = async (message: string): Promise<ChatReponse> =>
+  (await api.post<ChatReponse>('/ai/chat', { message })).data;
+
+export const getModeleInfo = async (): Promise<ModeleInfo> => (await api.get<ModeleInfo>('/ai/modele')).data;
+
+export const entrainerModele = async (): Promise<ModeleInfo> => (await api.post<ModeleInfo>('/ai/entrainer')).data;

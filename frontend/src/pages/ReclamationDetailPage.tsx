@@ -135,7 +135,7 @@ export default function ReclamationDetailPage() {
             </Link>
           </p>
           <h1 className="dashboard-title">
-            Réclamation #{reclamation.id} — <span className="ref-tag">{reclamation.equipementReference}</span>
+            Réclamation #{reclamation.id} - <span className="ref-tag">{reclamation.equipementReference}</span>
           </h1>
         </div>
 

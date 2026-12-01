@@ -1,5 +1,6 @@
 package com.isetcare.controller;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.isetcare.dto.AiDtos.*;
 import com.isetcare.model.Equipement;
 import com.isetcare.repository.EquipementRepository;
@@ -9,10 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
-/**
- * Endpoints IA appelés par le site (src/api/ai.ts) et par l'application Android.
- * Le navigateur et le téléphone ne contactent jamais Gemini directement.
- */
 @RestController
 public class IaController {
 
@@ -26,7 +23,6 @@ public class IaController {
         this.suivi = suivi;
     }
 
-    /** Site web : suggestion de catégorie, type de panne et priorité. */
     @PostMapping("/api/ai/analyze")
     @Transactional(readOnly = true)
     public AiAnalysis analyze(@RequestBody AnalyzeRequest req) {
@@ -35,15 +31,32 @@ public class IaController {
         return ia.analyser(req.description(), typeOf(req.equipementId()));
     }
 
-    /** Site web : assistant de discussion (tout utilisateur connecté). */
     @PostMapping("/api/ai/chat")
-    public ChatReply chat(@RequestBody ChatRequest req) {
-        if (req == null || req.messages() == null || req.messages().isEmpty())
+    public JsonNode chat(@RequestBody java.util.Map<String, String> req) {
+        String message = req == null ? null : req.get("message");
+        if (message == null || message.isBlank())
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Message vide.");
-        return ia.discuter(req.messages());
+        return ia.chat(message.length() > 500 ? message.substring(0, 500) : message);
     }
 
-    /** Site web (administrateur) : réparer / surveiller / remplacer. */
+    @GetMapping("/api/ai/modele")
+    public JsonNode modele() {
+        try {
+            return ia.infosModele();
+        } catch (IllegalStateException e) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage());
+        }
+    }
+
+    @PostMapping("/api/ai/entrainer")
+    public JsonNode entrainer() {
+        try {
+            return ia.entrainer();
+        } catch (IllegalStateException e) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage());
+        }
+    }
+
     @PostMapping("/api/ai/recommend-replacement")
     @Transactional(readOnly = true)
     public AiRecommendation recommend(@RequestBody RecommendRequest req) {
@@ -55,7 +68,7 @@ public class IaController {
                 e.getType() == null ? null : e.getType().getDureeVieEstimeeMois());
     }
 
-    /** Application Android : même analyse, au format de l'application (priorité FAIBLE / MOYENNE / ELEVEE). */
+    // version android (FAIBLE / MOYENNE / ELEVEE)
     @PostMapping("/api/ia/analyser")
     @Transactional(readOnly = true)
     public AnalyseMobile analyser(@RequestBody AnalyzeRequest req) {

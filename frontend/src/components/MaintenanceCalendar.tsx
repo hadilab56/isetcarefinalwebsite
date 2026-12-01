@@ -31,7 +31,7 @@ export default function MaintenanceCalendar({ items, month, onSelect }: Props) {
             <span className="cal-num">{jour}</span>
             {duJour.map((i) => (
               <button key={i.id} type="button" className={`cal-chip maint-${i.statut}`}
-                title={`${i.equipementReference} — ${STATUT_MAINT_LABELS[i.statut]}`} onClick={() => onSelect(i)}>
+                title={`${i.equipementReference} - ${STATUT_MAINT_LABELS[i.statut]}`} onClick={() => onSelect(i)}>
                 {i.equipementReference}
               </button>
             ))}

@@ -89,7 +89,7 @@ export default function ReplacementAdvisor() {
       <h3>Aide à la décision : réparer ou remplacer ?</h3>
       <label htmlFor="adv">Équipement</label>
       <select id="adv" value={equipementId} onChange={(e) => setEquipementId(e.target.value)}>
-        <option value="">— Choisir un équipement —</option>
+        <option value="">- Choisir un équipement —</option>
         {equipements.map((e) => <option key={e.id} value={e.id}>{e.reference} {[e.marque, e.modele].filter(Boolean).join(' ')}</option>)}
       </select>
 

@@ -18,6 +18,7 @@ import {
   Bell,
   LogOut,
   ChevronRight,
+  BrainCircuit,
   type LucideIcon,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
@@ -38,6 +39,7 @@ type NavItem = {
 const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Vue d’ensemble', icon: LayoutDashboard, roles: ['DECLARANT', 'TECHNICIEN', 'ADMINISTRATEUR'], group: 'PILOTAGE', end: true },
   { to: '/statistiques', label: 'Statistiques', icon: BarChart3, roles: ['ADMINISTRATEUR'], group: 'PILOTAGE' },
+  { to: '/modele-ia', label: 'Modèle IA', icon: BrainCircuit, roles: ['ADMINISTRATEUR'], group: 'PILOTAGE' },
   { to: '/equipements', label: 'Parc matériel', icon: Laptop, roles: ['DECLARANT', 'TECHNICIEN', 'ADMINISTRATEUR'], group: 'EXPLOITATION' },
   { to: '/reclamations', label: 'Réclamations', icon: AlertCircle, roles: ['DECLARANT', 'TECHNICIEN', 'ADMINISTRATEUR'], group: 'EXPLOITATION' },
   { to: '/reclamations/nouvelle', label: 'Signaler une panne', icon: PlusCircle, roles: ['DECLARANT'], group: 'EXPLOITATION' },

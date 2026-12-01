@@ -9,8 +9,16 @@ frontend/.env
 backend/.idea/
 backend/uploads/
 .idea/
-.vscode/
+.vscode/*
+!.vscode/tasks.json
 *.log
+
+# Service IA : environnement Python et fichiers produits à l'exécution
+ai-service/.venv/
+ai-service/__pycache__/
+ai-service/modeles/
+ai-service/data/reclamations_apprises.csv
+.ipynb_checkpoints/
 
 # Système
 .DS_Store

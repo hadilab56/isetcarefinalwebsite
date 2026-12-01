@@ -1,0 +1,23 @@
+{
+  "salutation": {"reponse": "Bonjour ! Je peux vous aider à signaler une panne, suivre une réclamation ou utiliser le site. Posez votre question."},
+  "remerciement": {"reponse": "Avec plaisir ! N'hésitez pas si vous avez une autre question."},
+  "au_revoir": {"reponse": "Au revoir et bonne journée !"},
+  "signaler_panne": {"reponse": "Pour signaler une panne : menu « Signaler une panne », choisissez l'équipement, décrivez le problème puis envoyez. Une catégorie et une priorité vous sont proposées automatiquement.", "lien": "/reclamations/nouvelle", "libelle": "Signaler une panne"},
+  "suivre_reclamation": {"reponse": "Vos réclamations et leur avancement sont dans le menu « Réclamations ». Cliquez sur une réclamation pour voir le détail et les interventions.", "lien": "/reclamations", "libelle": "Mes réclamations"},
+  "statuts": {"reponse": "Les statuts : Nouvelle (en attente), Affectée (un technicien est désigné), En cours (réparation commencée), Résolue (réparée), Clôturée (validée par l'administrateur)."},
+  "scanner_qr": {"reponse": "Chaque équipement a une étiquette QR code. Scannez-la avec l'application mobile pour ouvrir sa fiche et signaler une panne directement. Sur le site, l'étiquette s'imprime depuis la fiche de l'équipement.", "lien": "/equipements", "libelle": "Parc matériel"},
+  "modifier_reclamation": {"reponse": "Une réclamation peut être modifiée ou supprimée tant qu'elle est « Nouvelle ». Après, contactez l'administrateur."},
+  "affecter_technicien": {"reponse": "(Administrateur) Ouvrez la réclamation, choisissez un technicien dans « Affecter à » puis cliquez sur « Affecter ». Le technicien reçoit une notification.", "lien": "/reclamations", "libelle": "Réclamations"},
+  "saisir_intervention": {"reponse": "(Technicien) Ouvrez la réclamation qui vous est affectée, cliquez sur « Saisir une intervention » : diagnostic, action, durée et coût. Ensuite « Marquer comme résolue ».", "lien": "/reclamations", "libelle": "Mes missions"},
+  "maintenance": {"reponse": "La maintenance préventive est planifiée par l'administrateur. Le technicien voit ses maintenances dans « Maintenance préventive » et les marque réalisées.", "lien": "/maintenances", "libelle": "Maintenance préventive"},
+  "compte_mot_de_passe": {"reponse": "Pour changer votre mot de passe ou vos informations : menu « Mon profil ». En cas d'oubli, contactez l'administrateur.", "lien": "/profil", "libelle": "Mon profil"},
+  "creer_compte": {"reponse": "Les enseignants et le personnel peuvent créer un compte depuis la page de connexion (« Créer un compte »). Les comptes technicien et administrateur sont créés par l'administration."},
+  "urgence": {"reponse": "En cas de fumée, d'étincelles ou d'odeur de brûlé : éloignez-vous, ne touchez pas l'équipement, prévenez l'administration puis signalez la panne. Elle sera automatiquement en priorité Urgente.", "lien": "/reclamations/nouvelle", "libelle": "Signaler une panne"},
+  "conseil_reseau": {"reponse": "Avant de signaler : vérifiez que le câble réseau est bien branché, désactivez puis réactivez le wifi, et redémarrez le poste. Si plusieurs postes sont touchés, signalez la panne (catégorie Réseau)."},
+  "conseil_imprimante": {"reponse": "Vérifiez le papier et le toner, ouvrez le capot pour retirer un éventuel bourrage, puis éteignez et rallumez l'imprimante. Si le problème continue, signalez la panne."},
+  "conseil_projecteur": {"reponse": "Vérifiez le câble HDMI/VGA, la source choisie sur le projecteur (bouton Source) et que l'ordinateur est en mode « Dupliquer » (touches Windows + P). Si le voyant clignote en rouge, signalez la panne."},
+  "conseil_pc": {"reponse": "Essayez de redémarrer le poste et vérifiez les câbles d'alimentation et de l'écran. Si le PC ne démarre toujours pas ou affiche un écran bleu, signalez la panne."},
+  "conseil_climatiseur": {"reponse": "Vérifiez que la télécommande a des piles et qu'elle est en mode « Froid », et que les filtres ne sont pas bouchés. S'il y a une fuite d'eau ou plus de froid, signalez la panne."},
+  "application_mobile": {"reponse": "L'application Android ISETCare permet de scanner le QR code d'un équipement, signaler une panne et suivre vos réclamations depuis votre téléphone."},
+  "notifications": {"reponse": "Vous êtes notifié quand votre réclamation change de statut ou quand une mission vous est affectée. Cliquez sur la cloche en haut de la page.", "lien": "/notifications", "libelle": "Notifications"}
+}

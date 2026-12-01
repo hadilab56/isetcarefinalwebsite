@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. IA (modèle entraîné)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File .\\lancer-ia.ps1",
+      "options": { "cwd": "${workspaceFolder}/ai-service" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "isetcare" }
+    },
+    {
+      "label": "2. API Spring Boot (PostgreSQL local)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File .\\lancer-local.ps1",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "isetcare", "focus": true }
+    },
+    {
+      "label": "3. Site web (React)",
+      "type": "shell",
+      "command": "npm install; npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "isetcare" }
+    },
+    {
+      "label": "ISETCare : tout lancer",
+      "dependsOn": ["1. IA (modèle entraîné)", "2. API Spring Boot (PostgreSQL local)", "3. Site web (React)"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "IA : entraîner et évaluer le modèle",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File .\\lancer-ia.ps1 -Entrainer",
+      "options": { "cwd": "${workspaceFolder}/ai-service" },
+      "problemMatcher": []
+    }
+  ]
+}

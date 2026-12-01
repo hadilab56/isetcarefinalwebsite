@@ -217,13 +217,13 @@ export default function ReclamationNewPage() {
                 <Lightbulb size={20} /> Suggestion de l'IA
               </h2>
               <p className="sub-text">
-                Analyse : <strong>{analysis.source === 'gemini' ? 'Gemini (IA)' : 'mots-clés'}</strong>
+                Analyse : <strong>{analysis.source === 'modele' ? 'modèle IA ISETCare (entraîné)' : 'mots-clés (modèle indisponible)'}</strong>
                 {' · '}Confiance : <strong>{pourcent(analysis.scoreConfiance)} %</strong>
                 {analysis.typePanneProbable && <> · Cause probable : <strong>{analysis.typePanneProbable}</strong></>}
               </p>
               <div className="ai-advisory">
                 <Lightbulb size={15} />
-                <p>Suggestion IA — catégorie, priorité et diagnostic à confirmer par un technicien avant validation.</p>
+                <p>Suggestion IA - catégorie, priorité et diagnostic à confirmer par un technicien avant validation.</p>
               </div>
               {analysis.explication && <p className="sub-text">{analysis.explication}</p>}
               {analysis.regleSecuriteAppliquee && (

@@ -4,13 +4,14 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.isetcare.dto.AiDtos.AiAnalysis;
 import com.isetcare.dto.AiDtos.AiRecommendation;
-import com.isetcare.dto.AiDtos.ChatMessage;
-import com.isetcare.dto.AiDtos.ChatReply;
 import com.isetcare.dto.InterventionDtos.HistoriqueDto;
+import com.isetcare.model.Reclamation;
+import com.isetcare.repository.ReclamationRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -22,13 +23,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 
-/**
- * IA d'ISETCare, partagée par le site web et l'application Android.
- *
- * Analyse d'une réclamation : Gemini (Google AI Studio) si GEMINI_API_KEY est défini,
- * sinon (ou en cas d'erreur) classification par mots-clés. La clé reste sur le serveur.
- * Règle de sécurité : un danger (fumée, étincelle...) force toujours la priorité URGENTE.
- */
+// appel du modele python (ai-service), sinon mots-cles
 @Service
 public class IaService {
 
@@ -36,157 +31,117 @@ public class IaService {
     private static final List<String> CATEGORIES = List.of(RulesClassifier.CATEGORIES);
     private static final List<String> PRIORITES = List.of("BASSE", "MOYENNE", "HAUTE", "URGENTE");
 
-    private final String apiKey;
-    private final String model;
+    private final String aiUrl;
+    private final String trainToken;
+    private final ReclamationRepository reclamations;
     private final ObjectMapper json = new ObjectMapper();
-    private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
+    private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
 
-    public IaService(@Value("${app.gemini.api-key:}") String apiKey,
-                     @Value("${app.gemini.model:gemini-3.1-flash-lite}") String model) {
-        this.apiKey = apiKey == null ? "" : apiKey.trim();
-        this.model = model;
-        log.info(this.apiKey.isEmpty()
-                ? "IA : pas de clé GEMINI_API_KEY, analyse par mots-clés."
-                : "IA : Gemini activé (modèle " + model + ").");
+    public IaService(@Value("${app.ai.url:http://localhost:5000}") String aiUrl,
+                     @Value("${app.ai.train-token:}") String trainToken,
+                     ReclamationRepository reclamations) {
+        this.aiUrl = aiUrl.endsWith("/") ? aiUrl.substring(0, aiUrl.length() - 1) : aiUrl;
+        this.trainToken = trainToken == null ? "" : trainToken.trim();
+        this.reclamations = reclamations;
+        log.info("IA : modèle ISETCare attendu sur {}", this.aiUrl);
     }
-
-    // ------------------------------------------------------------- Analyse
 
     public AiAnalysis analyser(String description, String typeEquipement) {
         AiAnalysis regles = RulesClassifier.analyser(description, typeEquipement);
-        if (apiKey.isEmpty() || description == null || description.isBlank()) return regles;
+        if (description == null || description.isBlank()) return regles;
         try {
-            AiAnalysis g = gemini(description, typeEquipement);
-            if (regles.regleSecuriteAppliquee() && !"URGENTE".equals(g.prioriteSuggeree())) {
-                return new AiAnalysis(g.categorieSuggeree(), g.typePanneProbable(), "URGENTE", g.scoreConfiance(),
-                        g.confiances(), true, g.aVerifier(), g.source(),
-                        g.explication() + " Priorité urgente imposée par la règle de sécurité.");
+            AiAnalysis m = modele(description, typeEquipement);
+            if (regles.regleSecuriteAppliquee() && !"URGENTE".equals(m.prioriteSuggeree())) {
+                return new AiAnalysis(m.categorieSuggeree(), m.typePanneProbable(), "URGENTE", m.scoreConfiance(),
+                        m.confiances(), true, m.aVerifier(), m.source(),
+                        m.explication() + " Priorité urgente imposée par la règle de sécurité.");
             }
-            return g;
+            return m;
         } catch (Exception e) {
-            log.warn("Gemini indisponible ({}), repli sur les mots-clés.", e.getMessage());
+            log.warn("Modèle IA indisponible ({}), repli sur les mots-clés.", e.getMessage());
             return regles;
         }
     }
 
-    private AiAnalysis gemini(String description, String typeEquipement) throws Exception {
-        String prompt = """
-                Tu es l'assistant de maintenance de l'ISET de Radès (Tunisie).
-                Analyse la réclamation technique ci-dessous.
-                Catégories possibles : %s.
-                Priorités : BASSE (gêne mineure), MOYENNE (équipement inutilisable),
-                HAUTE (salle entière touchée, cours ou examen bloqué), URGENTE (danger pour les personnes).
-                Équipement concerné : %s
-                Description : "%s"
-                Réponds uniquement en JSON :
-                {"categorie": "...", "typePanne": "cause probable en quelques mots", "priorite": "...",
-                 "confiance": nombre entre 0 et 1, "explication": "une phrase courte en français"}
-                """.formatted(String.join(", ", CATEGORIES),
-                typeEquipement == null || typeEquipement.isBlank() ? "non précisé" : typeEquipement,
-                description.replace("\"", "'"));
-
-        Map<String, Object> body = Map.of(
-                "contents", List.of(Map.of("parts", List.of(Map.of("text", prompt)))),
-                "generationConfig", Map.of("responseMimeType", "application/json", "temperature", 0.2));
-        HttpRequest req = HttpRequest.newBuilder()
-                .uri(URI.create("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent"))
-                .timeout(Duration.ofSeconds(15))
-                .header("Content-Type", "application/json")
-                .header("x-goog-api-key", apiKey)
-                .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body)))
-                .build();
-        HttpResponse<String> res = http.send(req, HttpResponse.BodyHandlers.ofString());
-        if (res.statusCode() != 200) throw new IllegalStateException("HTTP " + res.statusCode());
-
-        String texte = null;
-        for (JsonNode part : json.readTree(res.body()).path("candidates").path(0).path("content").path("parts")) {
-            if (part.hasNonNull("text") && !part.path("thought").asBoolean(false)) texte = part.get("text").asText();
-        }
-        if (texte == null) throw new IllegalStateException("réponse vide");
-        JsonNode r = json.readTree(texte.replace("```json", "").replace("```", "").trim());
+    private AiAnalysis modele(String description, String typeEquipement) throws Exception {
+        Map<String, Object> corps = Map.of(
+                "description", description,
+                "typeEquipement", typeEquipement == null ? "" : typeEquipement);
+        JsonNode r = appeler("/predire", corps, Duration.ofSeconds(5));
 
         String categorie = r.path("categorie").asText("Autre");
         if (!CATEGORIES.contains(categorie)) categorie = "Autre";
-        String priorite = RulesClassifier.normaliser(r.path("priorite").asText("MOYENNE")).toUpperCase();
+        String priorite = r.path("priorite").asText("MOYENNE");
         if (!PRIORITES.contains(priorite)) priorite = "MOYENNE";
-        double confiance = Math.max(0, Math.min(1, r.path("confiance").asDouble(0.7)));
+        double confiance = Math.max(0, Math.min(1, r.path("confiance").asDouble(0.5)));
+
+        Map<String, Double> confiances = new LinkedHashMap<>();
+        r.path("probabilitesCategorie").fields().forEachRemaining(f -> confiances.put(f.getKey(), f.getValue().asDouble()));
+        if (confiances.isEmpty()) confiances.put(categorie, confiance);
+
+        String explication = "Prédiction du modèle ISETCare entraîné sur les réclamations.";
+        JsonNode proche = r.path("exempleLePlusProche");
+        if (proche.hasNonNull("description")) {
+            explication += " Panne la plus proche connue : « " + proche.path("description").asText() + " ».";
+        }
         return new AiAnalysis(categorie, r.path("typePanne").asText("Non déterminé"), priorite,
-                Math.round(confiance * 100) / 100.0, Map.of(categorie, confiance),
-                false, confiance < 0.6, "gemini", r.path("explication").asText(""));
+                Math.round(confiance * 100) / 100.0, confiances, false, confiance < 0.6, "modele", explication);
     }
 
-    // ------------------------------------------------- Assistant de discussion
-
-    private static final String CHAT_CONSIGNES = """
-            Tu es l'assistant virtuel d'ISETCare, la plateforme de gestion de la maintenance (GMAO)
-            de l'ISET de Radès (Tunisie). Réponds en français (ou dans la langue de l'utilisateur),
-            de façon courte, claire et polie.
-            Ce que fait ISETCare :
-            - Les déclarants (enseignants, personnel) signalent une panne via « Signaler une panne »
-              ou en scannant le QR code collé sur l'équipement ; ils suivent leurs réclamations.
-            - L'IA propose une catégorie, une cause probable et une priorité ; un danger (fumée,
-              étincelle, odeur de brûlé) est toujours URGENT.
-            - L'administrateur affecte la réclamation à un technicien, fixe la priorité et la clôture ;
-              il gère salles, types d'équipement, utilisateurs et consulte « Statistiques & IA ».
-            - Le technicien prend en charge, saisit ses interventions et marque la réclamation résolue ;
-              il réalise aussi la maintenance préventive planifiée.
-            - Une application Android ISETCare (téléchargeable depuis la page de connexion) donne
-              les mêmes fonctions sur téléphone.
-            Tu peux aussi donner des conseils de dépannage simples et sans danger (redémarrer,
-            vérifier un câble, etc.). En cas de danger électrique ou d'incendie : dire de s'éloigner,
-            prévenir l'administration et signaler la panne en priorité urgente.
-            Tu n'as pas accès aux données de la base : si on te demande l'état d'une réclamation
-            précise, indique où la consulter dans le site. N'invente jamais de numéros ou de noms.
-            """;
-
-    /** Réponse de l'assistant à partir de l'historique de la conversation (les 12 derniers messages). */
-    public ChatReply discuter(List<ChatMessage> messages) {
-        if (apiKey.isEmpty()) {
-            return new ChatReply("L'assistant IA n'est pas encore activé sur ce serveur (clé Gemini manquante). "
-                    + "Pour signaler une panne, utilisez « Signaler une panne » dans le menu ; "
-                    + "pour suivre une demande, ouvrez « Mes réclamations ».", "hors-ligne");
-        }
-        List<Map<String, Object>> contents = new ArrayList<>();
-        List<ChatMessage> recents = messages.subList(Math.max(0, messages.size() - 12), messages.size());
-        for (ChatMessage m : recents) {
-            if (m == null || m.text() == null || m.text().isBlank()) continue;
-            String role = "model".equals(m.role()) ? "model" : "user";
-            String texte = m.text().length() > 2000 ? m.text().substring(0, 2000) : m.text();
-            contents.add(Map.of("role", role, "parts", List.of(Map.of("text", texte))));
-        }
-        if (contents.isEmpty()) return new ChatReply("Posez-moi votre question.", "hors-ligne");
+    public JsonNode infosModele() {
         try {
-            Map<String, Object> body = Map.of(
-                    "systemInstruction", Map.of("parts", List.of(Map.of("text", CHAT_CONSIGNES))),
-                    "contents", contents,
-                    "generationConfig", Map.of("temperature", 0.5, "maxOutputTokens", 800));
-            HttpRequest req = HttpRequest.newBuilder()
-                    .uri(URI.create("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent"))
-                    .timeout(Duration.ofSeconds(25))
-                    .header("Content-Type", "application/json")
-                    .header("x-goog-api-key", apiKey)
-                    .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body)))
-                    .build();
-            HttpResponse<String> res = http.send(req, HttpResponse.BodyHandlers.ofString());
-            if (res.statusCode() != 200) throw new IllegalStateException("HTTP " + res.statusCode());
-            StringBuilder texte = new StringBuilder();
-            for (JsonNode part : json.readTree(res.body()).path("candidates").path(0).path("content").path("parts")) {
-                if (part.hasNonNull("text") && !part.path("thought").asBoolean(false)) texte.append(part.get("text").asText());
-            }
-            if (texte.isEmpty()) throw new IllegalStateException("réponse vide");
-            return new ChatReply(texte.toString().trim(), "gemini");
+            return appeler("/modele", null, Duration.ofSeconds(5));
         } catch (Exception e) {
-            log.warn("Assistant Gemini indisponible : {}", e.getMessage());
-            return new ChatReply("L'assistant est momentanément indisponible. Réessayez dans un instant.", "hors-ligne");
+            throw new IllegalStateException("Le service d'IA ne répond pas (" + aiUrl + ").");
         }
     }
 
-    // --------------------------------------------- Recommandation de remplacement
+    // chatbot : reponse du modele python, ou message par defaut s'il ne repond pas
+    public JsonNode chat(String message) {
+        try {
+            return appeler("/chat", Map.of("message", message), Duration.ofSeconds(5));
+        } catch (Exception e) {
+            return json.createObjectNode().put("reponse",
+                    "L'assistant n'est pas disponible pour le moment. Pour signaler une panne, utilisez le menu « Signaler une panne ».");
+        }
+    }
 
-    /**
-     * Réparer / surveiller / remplacer, à partir de l'historique de l'équipement (US33).
-     * Calcul déterministe et explicable : chaque raison est listée.
-     */
+    // envoie les reclamations de la base au modele pour le re-entrainer
+    @Transactional(readOnly = true)
+    public JsonNode entrainer() {
+        List<Map<String, Object>> exemples = new ArrayList<>();
+        for (Reclamation r : reclamations.findAll()) {
+            if (r.getCategorie() == null || !CATEGORIES.contains(r.getCategorie()) || r.getPriorite() == null) continue;
+            Map<String, Object> e = new HashMap<>();
+            e.put("description", r.getDescription());
+            e.put("categorie", r.getCategorie());
+            e.put("priorite", r.getPriorite().name());
+            if (r.getEquipement() != null && r.getEquipement().getType() != null)
+                e.put("typeEquipement", r.getEquipement().getType().getLibelle());
+            exemples.add(e);
+        }
+        try {
+            return appeler("/entrainer", Map.of("exemples", exemples), Duration.ofSeconds(60));
+        } catch (Exception e) {
+            throw new IllegalStateException("Le service d'IA ne répond pas (" + aiUrl + ").");
+        }
+    }
+
+    private JsonNode appeler(String chemin, Object corps, Duration delai) throws Exception {
+        HttpRequest.Builder b = HttpRequest.newBuilder().uri(URI.create(aiUrl + chemin)).timeout(delai);
+        if (corps == null) {
+            b.GET();
+        } else {
+            b.header("Content-Type", "application/json")
+             .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(corps)));
+        }
+        if (!trainToken.isEmpty()) b.header("X-Train-Token", trainToken);
+        HttpResponse<String> res = http.send(b.build(), HttpResponse.BodyHandlers.ofString());
+        if (res.statusCode() != 200) throw new IllegalStateException("HTTP " + res.statusCode());
+        return json.readTree(res.body());
+    }
+
+    // US33 : reparer / surveiller / remplacer
     public AiRecommendation recommander(HistoriqueDto h, LocalDate dateAcquisition, Integer dureeVieMois) {
         double prix = h.prixAchat() == null ? 0 : h.prixAchat().doubleValue();
         double cout = h.coutCumule() == null ? 0 : h.coutCumule().doubleValue();

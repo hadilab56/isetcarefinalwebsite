@@ -77,7 +77,7 @@ export default function InterventionForm({ reclamationId, intervention, onClose,
           <div>
             <label>Résultat</label>
             <select value={resultat} onChange={(e) => setResultat(e.target.value)}>
-              <option value="">— Choisir —</option>
+              <option value="">- Choisir —</option>
               {RESULTATS.map((r) => <option key={r} value={r}>{r}</option>)}
             </select>
           </div>

@@ -7,7 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Classification par mots-clés : utilisée quand Gemini n'est pas configuré ou ne répond pas.
+ * Classification par mots-clés : utilisée quand le modèle d'IA ne répond pas.
  * Résultat explicable (utile pour la soutenance) : on sait quels mots ont déclenché la décision.
  */
 public final class RulesClassifier {

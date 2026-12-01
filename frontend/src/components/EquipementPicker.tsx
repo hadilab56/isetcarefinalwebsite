@@ -58,7 +58,7 @@ export default function EquipementPicker({ value, onChange }: Props) {
           <strong>{value.reference}</strong> <EtatBadge etat={value.etat} />
           <div className="muted small">
             {[value.typeLibelle, value.marque, value.modele].filter(Boolean).join(' · ')}
-            {value.salleNom ? ` — ${value.salleNom}` : ''}
+            {value.salleNom ? ` - ${value.salleNom}` : ''}
           </div>
         </div>
         <button type="button" className="btn btn-small btn-outline" onClick={() => onChange(null)}>Changer</button>
@@ -82,7 +82,7 @@ export default function EquipementPicker({ value, onChange }: Props) {
             <li key={e.id}>
               <button type="button" onClick={() => { onChange(e); setQ(''); }}>
                 <strong>{e.reference}</strong>
-                <span className="muted"> {[e.marque, e.modele].filter(Boolean).join(' ')} {e.salleNom ? `— ${e.salleNom}` : ''}</span>
+                <span className="muted"> {[e.marque, e.modele].filter(Boolean).join(' ')} {e.salleNom ? `- ${e.salleNom}` : ''}</span>
               </button>
             </li>
           ))}

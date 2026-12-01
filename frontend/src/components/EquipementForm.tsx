@@ -112,14 +112,14 @@ export default function EquipementForm({ equipement, salles, types, onClose, onS
           <div>
             <label>Type</label>
             <select required value={form.typeId} onChange={(e) => set('typeId', e.target.value)}>
-              <option value="">— Choisir —</option>
+              <option value="">- Choisir —</option>
               {types.map((t) => <option key={t.id} value={t.id}>{t.libelle}</option>)}
             </select>
           </div>
           <div>
             <label>Salle</label>
             <select required value={form.salleId} onChange={(e) => set('salleId', e.target.value)}>
-              <option value="">— Choisir —</option>
+              <option value="">- Choisir —</option>
               {salles.map((s) => <option key={s.id} value={s.id}>{s.nom}</option>)}
             </select>
           </div>

@@ -20,14 +20,6 @@ public final class AiDtos {
     /** Format attendu par le site (AiRecommendation). decision : REPARER, SURVEILLER ou REMPLACER. */
     public record AiRecommendation(String decision, String message, int score, double ratioCout, List<String> raisons) {}
 
-    /** Assistant de discussion du site. role : "user" (utilisateur) ou "model" (assistant). */
-    public record ChatMessage(String role, String text) {}
-
-    public record ChatRequest(List<ChatMessage> messages) {}
-
-    /** source : "gemini" ou "hors-ligne" (aucune clé configurée ou Gemini indisponible). */
-    public record ChatReply(String reply, String source) {}
-
     /** Format attendu par l'application Android. priorite : FAIBLE, MOYENNE ou ELEVEE. */
     public record AnalyseMobile(String categorie, String priorite, double confiance, String source, String explication) {}
 }

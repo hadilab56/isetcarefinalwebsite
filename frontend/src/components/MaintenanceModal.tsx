@@ -67,7 +67,7 @@ export default function MaintenanceModal({ maintenance, role, techniciens, onClo
   return (
     <div className="modal-backdrop" onMouseDown={onClose}>
       <div className="modal card wide" onMouseDown={(e) => e.stopPropagation()}>
-        <h3>{maintenance ? `Maintenance — ${maintenance.equipementReference}` : 'Planifier une maintenance'}</h3>
+        <h3>{maintenance ? `Maintenance - ${maintenance.equipementReference}` : 'Planifier une maintenance'}</h3>
         {error && <div className="alert alert-error">{error}</div>}
 
         {maintenance && mode === 'voir' && (
@@ -105,7 +105,7 @@ export default function MaintenanceModal({ maintenance, role, techniciens, onClo
               <div>
                 <label htmlFor="mt">Technicien</label>
                 <select id="mt" value={technicienId} onChange={(e) => setTechnicienId(e.target.value)}>
-                  <option value="">— Choisir —</option>
+                  <option value="">- Choisir —</option>
                   {techniciens.map((t) => <option key={t.id} value={t.id}>{t.prenom} {t.nom}</option>)}
                 </select>
               </div>

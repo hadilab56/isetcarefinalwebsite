@@ -32,8 +32,7 @@ app:
   cors:
     # Ajoutez l'adresse du site en ligne, ex. CORS_ORIGINS=https://isetcare.netlify.app
     allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
-  # IA : créez une clé gratuite sur https://aistudio.google.com puis définissez GEMINI_API_KEY
-  # (start.bat la lit dans gemini-key.txt). Sans clé, l'analyse se fait par mots-clés.
-  gemini:
-    api-key: ${GEMINI_API_KEY:}
-    model: ${GEMINI_MODEL:gemini-3.1-flash-lite}
+  # modele ia (ai-service)
+  ai:
+    url: ${AI_URL:http://localhost:5000}
+    train-token: ${AI_TRAIN_TOKEN:}

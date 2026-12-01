@@ -17,6 +17,7 @@ import MaintenancesPage from './pages/MaintenancesPage';
 import NotificationsPage from './pages/NotificationsPage';
 import InterventionsPage from './pages/InterventionsPage';
 import StatistiquesPage from './pages/StatistiquesPage';
+import ModeleIaPage from './pages/ModeleIaPage';
 
 export default function App() {
   return (
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="/maintenances" element={<ProtectedRoute roles={['ADMINISTRATEUR', 'TECHNICIEN']}><MaintenancesPage /></ProtectedRoute>} />
         <Route path="/interventions" element={<ProtectedRoute roles={['ADMINISTRATEUR', 'TECHNICIEN']}><InterventionsPage /></ProtectedRoute>} />
         <Route path="/statistiques" element={<ProtectedRoute roles={['ADMINISTRATEUR']}><StatistiquesPage /></ProtectedRoute>} />
+        <Route path="/modele-ia" element={<ProtectedRoute roles={['ADMINISTRATEUR']}><ModeleIaPage /></ProtectedRoute>} />
         <Route path="/notifications" element={<NotificationsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,0 +1,156 @@
+description,type_equipement,categorie,priorite,type_panne
+"Le PC ne démarre plus, aucun voyant ne s'allume",,Informatique,HAUTE,Alimentation défectueuse
+Écran bleu au démarrage de Windows,,Informatique,MOYENNE,Pilote ou mémoire RAM défaillante
+L'ordinateur est très lent et se bloque souvent,,Informatique,BASSE,Disque saturé ou logiciel malveillant
+"Le clavier ne répond plus, certaines touches ne marchent pas",,Informatique,BASSE,Clavier défectueux
+La souris ne fonctionne pas sur le poste 12,,Informatique,BASSE,Souris défectueuse
+L'écran reste noir alors que l'unité centrale tourne,,Informatique,MOYENNE,Câble vidéo ou écran défectueux
+Le poste redémarre tout seul pendant les TP,,Informatique,MOYENNE,Surchauffe du processeur
+Message disque dur introuvable au démarrage,,Informatique,HAUTE,Disque dur défaillant
+Impossible d'ouvrir une session sur l'ordinateur du labo,,Informatique,MOYENNE,Profil utilisateur corrompu
+Le ventilateur de l'unité centrale fait un bruit très fort,,Informatique,BASSE,Ventilateur encrassé
+Windows affiche une erreur de mise à jour en boucle,,Informatique,MOYENNE,Mise à jour système échouée
+Le logiciel de programmation plante à l'ouverture,,Informatique,MOYENNE,Logiciel à réinstaller
+L'écran du PC clignote et affiche des lignes,,Informatique,MOYENNE,Écran défectueux
+Tous les ordinateurs du laboratoire refusent de démarrer avant l'examen,,Informatique,URGENTE,Panne générale d'alimentation des postes
+Le poste enseignant ne reconnaît pas les clés USB,,Informatique,BASSE,Port USB défectueux
+Le PC portable de la salle ne charge plus la batterie,,Informatique,BASSE,Chargeur ou batterie défectueux
+Ordinateur bloqué sur le logo du fabricant,,Informatique,MOYENNE,Système d'exploitation corrompu
+Le poste fait des bips au démarrage et rien ne s'affiche,,Informatique,HAUTE,Barrette mémoire mal insérée
+Pas d'accès à internet dans la salle B204,,Réseau,HAUTE,Switch ou point d'accès en panne
+Le wifi ne fonctionne pas dans l'amphithéâtre,,Réseau,HAUTE,Point d'accès wifi hors service
+Le poste n'obtient pas d'adresse IP,,Réseau,MOYENNE,Problème DHCP ou câble réseau
+La connexion internet est très lente au laboratoire,,Réseau,MOYENNE,Saturation de la bande passante
+Le câble réseau est arraché sur la prise murale,,Réseau,MOYENNE,Câble réseau endommagé
+Plusieurs postes du laboratoire n'ont plus de réseau,,Réseau,HAUTE,Switch d'étage hors service
+Le switch de la baie clignote orange sur tous les ports,,Réseau,HAUTE,Switch défaillant
+Impossible d'accéder à la plateforme en ligne depuis la salle,,Réseau,MOYENNE,Filtrage ou DNS
+La connexion wifi se coupe toutes les cinq minutes,,Réseau,MOYENNE,Interférences ou point d'accès instable
+Plus de connexion internet dans tout le département pendant l'examen en ligne,,Réseau,URGENTE,Coupure de la liaison principale
+Le routeur redémarre en boucle,,Réseau,HAUTE,Routeur défectueux
+La prise réseau murale ne donne aucun signal,,Réseau,BASSE,Prise réseau non brassée
+Le partage de fichiers réseau est inaccessible,,Réseau,MOYENNE,Serveur de fichiers injoignable
+Le wifi des étudiants demande un mot de passe inconnu,,Réseau,BASSE,Configuration du réseau sans fil
+"Le vidéoprojecteur ne s'allume plus, le voyant clignote en rouge",,Audiovisuel,HAUTE,Lampe du projecteur en fin de vie
+Aucun signal HDMI détecté par le datashow,,Audiovisuel,MOYENNE,Câble HDMI défectueux
+L'image projetée est floue et jaunâtre,,Audiovisuel,MOYENNE,Lampe usée ou filtre encrassé
+La télécommande du projecteur ne fonctionne pas,,Audiovisuel,BASSE,Piles ou télécommande défectueuses
+Le son des haut-parleurs de la salle ne marche pas,,Audiovisuel,BASSE,Amplificateur ou câble audio
+Le projecteur s'éteint tout seul après dix minutes,,Audiovisuel,MOYENNE,Surchauffe du projecteur
+L'écran de projection motorisé ne descend plus,,Audiovisuel,BASSE,Moteur de l'écran bloqué
+Le micro de l'amphithéâtre grésille,,Audiovisuel,BASSE,Micro ou câble défectueux
+Image coupée et couleurs bizarres avec le câble VGA,,Audiovisuel,MOYENNE,Câble VGA abîmé
+Le datashow de l'amphi est en panne juste avant la soutenance,,Audiovisuel,HAUTE,Projecteur hors service
+La télévision de la salle de réunion n'affiche rien,,Audiovisuel,BASSE,Téléviseur défectueux
+Le tableau interactif ne réagit plus au stylet,,Audiovisuel,MOYENNE,Calibration ou pilote du tableau
+Le projecteur affiche un message de remplacement de lampe,,Audiovisuel,MOYENNE,Lampe à remplacer
+Bourrage papier persistant dans le bac d'alimentation,,Impression,BASSE,Rouleau d'entraînement usé
+Les impressions sont pâles avec des traînées grises,,Impression,BASSE,Toner presque vide
+L'imprimante affiche cartouche vide alors qu'elle est neuve,,Impression,BASSE,Cartouche non reconnue
+L'imprimante n'apparaît plus sur le réseau,,Impression,MOYENNE,Adresse IP de l'imprimante changée
+La photocopieuse fait un bruit de frottement et s'arrête,,Impression,MOYENNE,Mécanisme d'entraînement bloqué
+Le scanner ne détecte pas les documents,,Impression,BASSE,Capteur du scanner
+"Impossible d'imprimer les sujets d'examen, l'imprimante est bloquée",,Impression,HAUTE,File d'impression bloquée
+Les pages sortent avec des taches d'encre,,Impression,BASSE,Tambour encrassé
+La photocopieuse affiche une erreur de four,,Impression,MOYENNE,Unité de fusion défectueuse
+L'imprimante imprime des pages blanches,,Impression,BASSE,Toner mal installé
+Le papier se froisse à la sortie de l'imprimante,,Impression,BASSE,Papier humide ou rouleaux usés
+L'imprimante du secrétariat ne répond plus du tout,,Impression,MOYENNE,Imprimante hors service
+"Le climatiseur souffle de l'air tiède, il ne refroidit plus",,Climatisation,HAUTE,Manque de gaz réfrigérant
+Bruit anormal et fort au niveau du compresseur,,Climatisation,MOYENNE,Compresseur usé
+Fuite d'eau sous l'unité intérieure de la clim,,Climatisation,MOYENNE,Évacuation des condensats bouchée
+La climatisation ne s'allume plus avec la télécommande,,Climatisation,MOYENNE,Carte électronique ou télécommande
+"La salle est trop chaude, le climatiseur est en panne pendant l'été",,Climatisation,HAUTE,Climatiseur hors service
+Mauvaise odeur quand la climatisation fonctionne,,Climatisation,BASSE,Filtres encrassés
+Le climatiseur se met en sécurité et clignote,,Climatisation,MOYENNE,Défaut de sonde de température
+Le chauffage de la salle ne fonctionne pas en hiver,,Climatisation,MOYENNE,Mode chauffage défaillant
+Givre sur l'unité extérieure du climatiseur,,Climatisation,BASSE,Dégivrage défaillant
+"La clim de la salle serveur est en panne, la température monte",,Climatisation,URGENTE,Climatisation de la salle serveur hors service
+Le ventilateur de la climatisation vibre fortement,,Climatisation,BASSE,Ventilateur déséquilibré
+Odeur de brûlé et étincelles près du boîtier électrique,,Électricité,URGENTE,Court-circuit
+La prise murale ne fournit plus de courant,,Électricité,MOYENNE,Prise défectueuse
+Les néons de la salle clignotent,,Électricité,BASSE,Ballast ou tube usé
+Le disjoncteur saute dès qu'on branche les ordinateurs,,Électricité,HAUTE,Surcharge du circuit
+Plus d'éclairage dans le couloir du bloc C,,Électricité,MOYENNE,Disjoncteur ou lampes
+Une prise est fondue et noircie,,Électricité,URGENTE,Échauffement de la prise
+L'interrupteur de la salle ne fonctionne plus,,Électricité,BASSE,Interrupteur défectueux
+Coupure de courant dans toute la salle de TP,,Électricité,HAUTE,Disjoncteur déclenché
+Fumée qui sort de la multiprise,,Électricité,URGENTE,Multiprise en surchauffe
+Un câble électrique est dénudé près du bureau,,Électricité,URGENTE,"Câble endommagé, risque d'électrocution"
+Les lampes de la salle grésillent,,Électricité,BASSE,Luminaire défectueux
+L'onduleur bipe en continu,,Électricité,MOYENNE,Batterie de l'onduleur usée
+La porte de la salle ne ferme plus à clé,,Autre,BASSE,Serrure défectueuse
+Une chaise est cassée dans la salle de cours,,Autre,BASSE,Mobilier endommagé
+La fenêtre ne se ferme plus,,Autre,BASSE,Menuiserie à réparer
+Le tableau blanc est abîmé,,Autre,BASSE,Tableau à remplacer
+Fuite d'eau au plafond de la salle,,Autre,HAUTE,Infiltration d'eau
+Le distributeur de la salle des enseignants ne marche plus,,Autre,BASSE,Appareil hors service
+Le PC affiche « réparation automatique » en boucle,PC de laboratoire,Informatique,MOYENNE,Système corrompu
+L'ordinateur s'éteint brusquement et ne redémarre pas,PC de laboratoire,Informatique,HAUTE,Alimentation défectueuse
+Il manque le logiciel MATLAB sur les postes de la salle,PC de laboratoire,Informatique,BASSE,Logiciel à installer
+Le moniteur affiche « aucun signal » alors que le PC est allumé,PC de laboratoire,Informatique,MOYENNE,Écran défectueux
+La touche entrée du clavier est cassée,PC de laboratoire,Informatique,BASSE,Clavier défectueux
+"Le poste est extrêmement lent, le disque est plein",PC de laboratoire,Informatique,MOYENNE,Disque saturé
+Des fenêtres publicitaires s'ouvrent toutes seules sur le PC,PC de laboratoire,Informatique,MOYENNE,Logiciel malveillant
+Le PC ne s'allume plus après une coupure de courant,PC de laboratoire,Informatique,HAUTE,Carte mère défectueuse
+Le compte administrateur du poste est verrouillé,PC de laboratoire,Informatique,BASSE,Compte verrouillé
+L'unité centrale chauffe beaucoup et s'éteint,PC de laboratoire,Informatique,MOYENNE,Surchauffe
+Le curseur de la souris saute partout sur l'écran,PC de laboratoire,Informatique,BASSE,Souris défectueuse
+Windows indique que la licence n'est pas activée,PC de laboratoire,Informatique,MOYENNE,Licence expirée
+"Dix ordinateurs de la salle ne démarrent pas, le TP est bloqué",PC de laboratoire,Informatique,HAUTE,Postes inutilisables
+La résolution de l'écran est bloquée en très basse qualité,PC de laboratoire,Informatique,MOYENNE,Pilote graphique
+Aucun réseau wifi détecté dans le bloc B,,Réseau,HAUTE,Point d'accès hors service
+"Le voyant de la carte réseau est éteint, câble débranché",Switch réseau,Réseau,MOYENNE,Câble réseau
+"Le switch de la salle est éteint, plus aucun poste connecté",Switch réseau,Réseau,HAUTE,Switch hors service
+Les sites web ne s'ouvrent pas mais le réseau est connecté,,Réseau,MOYENNE,DNS
+La page de connexion du wifi ne s'affiche pas,,Réseau,BASSE,Portail captif
+Le téléchargement est très lent sur le réseau de l'institut,,Réseau,MOYENNE,Débit faible
+Internet est coupé dans tout l'établissement,,Réseau,HAUTE,Coupure fibre
+Message « conflit d'adresse IP » sur le poste,,Réseau,MOYENNE,Conflit d'adresse IP
+La prise RJ45 du bureau est cassée,,Réseau,BASSE,Prise réseau
+Le wifi est très faible au fond de la salle,,Réseau,MOYENNE,Point d'accès instable
+Le serveur de l'application des notes est inaccessible depuis le réseau,,Réseau,HAUTE,Serveur injoignable
+"La lampe du vidéoprojecteur est très faible, image sombre",Vidéoprojecteur / Datashow,Audiovisuel,MOYENNE,Lampe usée
+Le datashow ne s'allume pas du tout pour le cours,Vidéoprojecteur / Datashow,Audiovisuel,HAUTE,Projecteur hors service
+L'ordinateur portable n'affiche rien sur le projecteur,Vidéoprojecteur / Datashow,Audiovisuel,MOYENNE,Câble HDMI
+"Impossible de changer la source du projecteur, télécommande perdue",Vidéoprojecteur / Datashow,Audiovisuel,BASSE,Télécommande
+Le projecteur fait un bruit de ventilateur très fort,Vidéoprojecteur / Datashow,Audiovisuel,MOYENNE,Ventilateur du projecteur
+Pas de son pendant la projection de la vidéo,Vidéoprojecteur / Datashow,Audiovisuel,BASSE,Haut-parleur
+L'image projetée est en trapèze et déformée,Vidéoprojecteur / Datashow,Audiovisuel,MOYENNE,Image déformée
+Des taches violettes apparaissent sur l'image du datashow,Vidéoprojecteur / Datashow,Audiovisuel,MOYENNE,Matrice du projecteur
+Le vidéoprojecteur de la salle de soutenance est en panne,Vidéoprojecteur / Datashow,Audiovisuel,HAUTE,Projecteur hors service
+Le micro sans fil n'a plus de batterie,,Audiovisuel,BASSE,Micro sans fil
+L'imprimante indique toner vide,Imprimante,Impression,BASSE,Toner vide
+Erreur bourrage alors qu'il n'y a pas de papier coincé,Imprimante,Impression,MOYENNE,Capteur de bourrage
+Le bac à papier ne s'enfonce plus,Imprimante,Impression,BASSE,Bac à papier
+Le document part à l'impression mais rien ne sort,Imprimante,Impression,MOYENNE,Pilote d'impression
+Les impressions ont des lignes noires verticales,Imprimante,Impression,BASSE,Qualité d'impression
+La photocopieuse affiche un code erreur et refuse de copier,Imprimante,Impression,MOYENNE,Photocopieuse en erreur
+La seule imprimante du département est en panne avant les examens,Imprimante,Impression,HAUTE,Imprimante hors service
+L'impression recto verso ne fonctionne plus,Imprimante,Impression,BASSE,Recto verso
+Le scanner produit des images noires,Imprimante,Impression,BASSE,Scanner
+Impossible d'imprimer depuis les postes du réseau,Imprimante,Impression,MOYENNE,Carte réseau de l'imprimante
+Le climatiseur souffle faiblement,Climatiseur,Climatisation,MOYENNE,Filtres encrassés
+La climatisation ne démarre plus et il fait 35 degrés,Climatiseur,Climatisation,HAUTE,Climatiseur hors service
+De l'eau goutte du climatiseur sur les tables,Climatiseur,Climatisation,MOYENNE,Fuite d'eau
+La télécommande du climatiseur ne fonctionne plus,Climatiseur,Climatisation,BASSE,Télécommande
+Le climatiseur tourne mais ne fait pas de froid,Climatiseur,Climatisation,MOYENNE,Gaz réfrigérant
+Le climatiseur fait un cliquetis régulier,Climatiseur,Climatisation,BASSE,Bruit
+L'unité extérieure de la clim ne tourne pas,Climatiseur,Climatisation,MOYENNE,Unité extérieure
+La température réglée n'est jamais atteinte,Climatiseur,Climatisation,MOYENNE,Thermostat
+Le climatiseur dégage une odeur de brûlé,Climatiseur,Climatisation,URGENTE,Court-circuit du climatiseur
+Des étincelles sortent de la prise quand on branche le PC,,Électricité,URGENTE,Court-circuit
+Le courant saute dans tout le laboratoire,,Électricité,HAUTE,Disjoncteur
+Deux prises du mur ne fonctionnent plus,,Électricité,MOYENNE,Prise défectueuse
+Une lampe est grillée dans la salle de cours,,Électricité,BASSE,Lampe grillée
+Des fils électriques pendent du plafond,,Électricité,URGENTE,Câble dénudé
+La moitié des lumières de la salle ne s'allument pas,,Électricité,MOYENNE,Éclairage
+Le tableau électrique fait du bruit et chauffe,,Électricité,HAUTE,Tableau électrique
+L'onduleur de la salle serveur affiche une alarme,,Électricité,MOYENNE,Onduleur
+Une odeur de plastique brûlé vient du faux plafond,,Électricité,URGENTE,Risque d'incendie
+Une table de la salle est cassée,,Autre,BASSE,Mobilier
+Les toilettes du bloc A sont bouchées,,Autre,MOYENNE,Plomberie
+Le store de la fenêtre est bloqué,,Autre,BASSE,Store
+La clé de la salle ne tourne plus dans la serrure,,Autre,BASSE,Serrure
+Une tache d'humidité grandit sur le mur,,Autre,MOYENNE,Infiltration
+La peinture du mur s'écaille,,Autre,BASSE,Peinture

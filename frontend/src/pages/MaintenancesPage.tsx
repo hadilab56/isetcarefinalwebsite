@@ -167,7 +167,7 @@ export default function MaintenancesPage() {
                 <option value="">-- Choisir un équipement --</option>
                 {equipements.map((eq) => (
                   <option key={eq.id} value={eq.id}>
-                    {eq.reference} — {eq.marque} {eq.modele} ({eq.salleNom ?? 'Sans salle'})
+                    {eq.reference} - {eq.marque} {eq.modele} ({eq.salleNom ?? 'Sans salle'})
                   </option>
                 ))}
               </select>
@@ -224,7 +224,7 @@ export default function MaintenancesPage() {
         <div className="panel-header">
           <div>
             <h2>Calendrier des opérations</h2>
-            <p className="panel-sub">{filtered.length} opération(s) — cliquez sur une date pour le détail</p>
+            <p className="panel-sub">{filtered.length} opération(s) - cliquez sur une date pour le détail</p>
           </div>
           <div className="panel-actions">
             <div className="search-box">

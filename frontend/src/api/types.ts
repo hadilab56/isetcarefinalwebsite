@@ -153,7 +153,7 @@ export interface ReclamationFiltres {
   equipementId?: number;
 }
 
-// ---------- Étape 3 : IA (Gemini appelé uniquement par le backend Spring) ----------
+// ---------- Étape 3 : IA (notre modèle entraîné, appelé uniquement par le backend Spring) ----------
 
 export interface AiAnalysis {
   categorieSuggeree: string;
@@ -163,7 +163,7 @@ export interface AiAnalysis {
   confiances?: Record<string, number>;
   regleSecuriteAppliquee?: boolean | string | null;
   aVerifier: boolean;
-  source?: 'gemini' | 'regles';
+  source?: 'modele' | 'regles';
   explication?: string;
 }
 

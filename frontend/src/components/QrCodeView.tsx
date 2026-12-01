@@ -35,7 +35,7 @@ export default function QrCodeView({ equipement, onClose }: Props) {
   return (
     <div className="modal-backdrop" onMouseDown={onClose}>
       <div className="modal card qr-modal" onMouseDown={(e) => e.stopPropagation()}>
-        <h3>QR code — {equipement.reference}</h3>
+        <h3>QR code - {equipement.reference}</h3>
         {error && <div className="alert alert-error">{error}</div>}
 
         {dataUrl && (

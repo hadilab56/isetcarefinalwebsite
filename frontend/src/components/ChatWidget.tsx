@@ -1,47 +1,57 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Bot, Send, X, MessageCircle } from 'lucide-react';
-import { chatWithAssistant, type ChatMessage } from '../api/ai';
-import { errorMessage } from '../api/client';
+import { Link } from 'react-router-dom';
+import { MessageCircle, Send, X } from 'lucide-react';
+import { envoyerChat } from '../api/ai';
 
-const ACCUEIL: ChatMessage = {
-  role: 'model',
-  text: "Bonjour ! Je suis l'assistant ISETCare. Posez-moi une question sur le signalement d'une panne, le suivi d'une réclamation ou l'utilisation du site.",
+interface Message {
+  de: 'bot' | 'moi';
+  texte: string;
+  lien?: string | null;
+  libelle?: string | null;
+}
+
+const BIENVENUE: Message = {
+  de: 'bot',
+  texte: 'Bonjour ! Je peux vous aider à signaler une panne, suivre une réclamation ou utiliser le site.',
 };
 
-/** Bulle de discussion flottante : l'assistant IA (Gemini, via le serveur Spring Boot). */
+const SUGGESTIONS = ['Comment signaler une panne ?', 'Où voir mes réclamations ?', 'Le wifi ne marche pas'];
+
 export default function ChatWidget() {
-  const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([ACCUEIL]);
-  const [input, setInput] = useState('');
-  const [loading, setLoading] = useState(false);
-  const listRef = useRef<HTMLDivElement>(null);
+  const [ouvert, setOuvert] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([BIENVENUE]);
+  const [saisie, setSaisie] = useState('');
+  const [attente, setAttente] = useState(false);
+  const fin = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
-  }, [messages, loading, open]);
+    fin.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, attente]);
 
-  const send = async (e: FormEvent) => {
-    e.preventDefault();
-    const text = input.trim();
-    if (!text || loading) return;
-    const next: ChatMessage[] = [...messages, { role: 'user', text }];
-    setMessages(next);
-    setInput('');
-    setLoading(true);
+  const envoyer = async (texte: string) => {
+    const message = texte.trim();
+    if (!message || attente) return;
+    setMessages((m) => [...m, { de: 'moi', texte: message }]);
+    setSaisie('');
+    setAttente(true);
     try {
-      // Le message d'accueil n'est pas envoyé : la conversation doit commencer par l'utilisateur.
-      const reply = await chatWithAssistant(next.slice(1));
-      setMessages([...next, { role: 'model', text: reply.reply }]);
-    } catch (err) {
-      setMessages([...next, { role: 'model', text: errorMessage(err, "Désolé, je n'ai pas pu répondre.") }]);
+      const r = await envoyerChat(message);
+      setMessages((m) => [...m, { de: 'bot', texte: r.reponse, lien: r.lien, libelle: r.libelle }]);
+    } catch {
+      setMessages((m) => [...m, { de: 'bot', texte: "Désolé, je n'arrive pas à répondre pour le moment." }]);
     } finally {
-      setLoading(false);
+      setAttente(false);
     }
   };
 
-  if (!open) {
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    void envoyer(saisie);
+  };
+
+  if (!ouvert) {
     return (
-      <button className="chat-fab" onClick={() => setOpen(true)} aria-label="Ouvrir l'assistant IA">
+      <button type="button" className="chat-fab" onClick={() => setOuvert(true)} aria-label="Ouvrir l'assistant">
         <MessageCircle size={24} />
       </button>
     );
@@ -50,30 +60,44 @@ export default function ChatWidget() {
   return (
     <div className="chat-panel" role="dialog" aria-label="Assistant ISETCare">
       <div className="chat-header">
-        <Bot size={20} />
-        <span>Assistant ISETCare</span>
-        <button className="chat-close" onClick={() => setOpen(false)} aria-label="Fermer">
+        <MessageCircle size={18} /> Assistant ISETCare
+        <button type="button" className="chat-close" onClick={() => setOuvert(false)} aria-label="Fermer">
           <X size={18} />
         </button>
       </div>
-      <div className="chat-messages" ref={listRef}>
+
+      <div className="chat-messages">
         {messages.map((m, i) => (
-          <div key={i} className={`chat-msg ${m.role === 'user' ? 'chat-msg-user' : 'chat-msg-bot'}`}>
-            {m.text}
+          <div key={i} className={`chat-msg ${m.de === 'bot' ? 'chat-msg-bot' : 'chat-msg-user'}`}>
+            {m.texte}
+            {m.lien && (
+              <div style={{ marginTop: '0.4rem' }}>
+                <Link to={m.lien} onClick={() => setOuvert(false)}>{m.libelle ?? 'Ouvrir'} →</Link>
+              </div>
+            )}
           </div>
         ))}
-        {loading && <div className="chat-msg chat-msg-bot chat-typing">…</div>}
+        {messages.length === 1 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+            {SUGGESTIONS.map((s) => (
+              <button key={s} type="button" className="btn btn-small" onClick={() => void envoyer(s)}>{s}</button>
+            ))}
+          </div>
+        )}
+        {attente && <div className="chat-msg chat-msg-bot chat-typing">…</div>}
+        <div ref={fin} />
       </div>
-      <form className="chat-form" onSubmit={send}>
+
+      <form className="chat-form" onSubmit={onSubmit}>
         <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Écrivez votre question…"
-          maxLength={1000}
-          autoFocus
+          value={saisie}
+          onChange={(e) => setSaisie(e.target.value)}
+          placeholder="Votre question…"
+          aria-label="Votre question"
+          maxLength={500}
         />
-        <button type="submit" disabled={loading || !input.trim()} aria-label="Envoyer">
-          <Send size={17} />
+        <button type="submit" disabled={attente || !saisie.trim()} aria-label="Envoyer">
+          <Send size={16} />
         </button>
       </form>
     </div>

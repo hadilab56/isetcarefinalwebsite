@@ -81,7 +81,7 @@ public class MobileController {
     }
 
     // ------------------------------------------------------------------
-    // Lecture entité par entité (GET) — mêmes règles de visibilité que /sync
+    // Lecture entité par entité (GET) - mêmes règles de visibilité que /sync
     // ------------------------------------------------------------------
 
     @GetMapping("/moi")

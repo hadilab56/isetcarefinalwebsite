@@ -1,0 +1,360 @@
+question,intention
+bonjour,salutation
+salut,salutation
+bonsoir,salutation
+coucou,salutation
+hello,salutation
+bonjour j'ai besoin d'aide,salutation
+salut tu peux m'aider,salutation
+aide moi stp,salutation
+aide,salutation
+j'ai une question,salutation
+bonjour madame,salutation
+allo,salutation
+merci,remerciement
+merci beaucoup,remerciement
+super merci,remerciement
+parfait merci,remerciement
+ok merci pour l'aide,remerciement
+c'est gentil merci,remerciement
+merci ça marche,remerciement
+top merci,remerciement
+au revoir,au_revoir
+bye,au_revoir
+à plus,au_revoir
+bonne journée,au_revoir
+à bientôt,au_revoir
+ciao,au_revoir
+bonne soirée,au_revoir
+à demain,au_revoir
+comment signaler une panne,signaler_panne
+je veux déclarer une panne,signaler_panne
+comment faire une réclamation,signaler_panne
+où déclarer un problème sur un ordinateur,signaler_panne
+comment créer une nouvelle réclamation,signaler_panne
+je veux signaler un équipement en panne,signaler_panne
+un appareil ne marche pas que faire,signaler_panne
+comment envoyer une réclamation,signaler_panne
+déclarer un incident,signaler_panne
+je dois signaler un problème matériel,signaler_panne
+comment rapporter une panne,signaler_panne
+où est le formulaire de réclamation,signaler_panne
+où voir mes réclamations,suivre_reclamation
+comment suivre ma réclamation,suivre_reclamation
+est ce que ma réclamation est traitée,suivre_reclamation
+je veux voir l'état de ma demande,suivre_reclamation
+où sont mes signalements,suivre_reclamation
+liste de mes réclamations,suivre_reclamation
+ma panne a été réparée ?,suivre_reclamation
+suivi de ma demande,suivre_reclamation
+avancement de ma réclamation,suivre_reclamation
+quand mon problème sera résolu,suivre_reclamation
+que veut dire affectée,statuts
+c'est quoi le statut en cours,statuts
+signification des statuts,statuts
+que signifie clôturée,statuts
+différence entre résolue et clôturée,statuts
+statut nouvelle ça veut dire quoi,statuts
+explique les statuts des réclamations,statuts
+que veut dire résolue,statuts
+comment scanner le qr code,scanner_qr
+à quoi sert le qr code,scanner_qr
+où trouver le qr code de l'équipement,scanner_qr
+imprimer l'étiquette qr,scanner_qr
+scanner un équipement avec le téléphone,scanner_qr
+le qr code sur la machine sert à quoi,scanner_qr
+comment utiliser le code qr,scanner_qr
+générer un qr code pour un équipement,scanner_qr
+comment modifier ma réclamation,modifier_reclamation
+je me suis trompé dans la description,modifier_reclamation
+supprimer une réclamation,modifier_reclamation
+annuler ma demande,modifier_reclamation
+corriger ma réclamation,modifier_reclamation
+je veux changer la description de ma panne,modifier_reclamation
+effacer un signalement envoyé par erreur,modifier_reclamation
+modifier la priorité de ma réclamation,modifier_reclamation
+comment affecter un technicien,affecter_technicien
+assigner une réclamation à un technicien,affecter_technicien
+choisir le technicien pour une panne,affecter_technicien
+réaffecter une réclamation,affecter_technicien
+donner une mission à un technicien,affecter_technicien
+qui répare ma panne comment l'affecter,affecter_technicien
+attribuer un technicien,affecter_technicien
+comment saisir une intervention,saisir_intervention
+je suis technicien comment enregistrer ma réparation,saisir_intervention
+ajouter un diagnostic,saisir_intervention
+marquer la réclamation comme résolue,saisir_intervention
+enregistrer le coût de la réparation,saisir_intervention
+prendre en charge une réclamation,saisir_intervention
+où mettre l'action effectuée,saisir_intervention
+terminer une mission,saisir_intervention
+c'est quoi la maintenance préventive,maintenance
+planifier une maintenance,maintenance
+voir les maintenances prévues,maintenance
+maintenance en retard,maintenance
+calendrier de maintenance,maintenance
+comment marquer une maintenance réalisée,maintenance
+entretien périodique des équipements,maintenance
+prochaine maintenance,maintenance
+j'ai oublié mon mot de passe,compte_mot_de_passe
+changer mon mot de passe,compte_mot_de_passe
+modifier mon profil,compte_mot_de_passe
+changer mon numéro de téléphone,compte_mot_de_passe
+mot de passe incorrect,compte_mot_de_passe
+je n'arrive pas à me connecter,compte_mot_de_passe
+mettre à jour mes informations,compte_mot_de_passe
+réinitialiser le mot de passe,compte_mot_de_passe
+comment créer un compte,creer_compte
+je n'ai pas de compte,creer_compte
+inscription,creer_compte
+s'inscrire sur le site,creer_compte
+créer un compte technicien,creer_compte
+comment avoir un compte,creer_compte
+ouvrir un compte enseignant,creer_compte
+il y a de la fumée,urgence
+odeur de brûlé dans la salle,urgence
+des étincelles sortent de la prise,urgence
+danger électrique,urgence
+un câble brûle,urgence
+risque d'incendie,urgence
+la prise a fondu,urgence
+urgence électrique que faire,urgence
+le projecteur fume,urgence
+ça sent le brûlé,urgence
+le wifi ne marche pas,conseil_reseau
+pas d'internet,conseil_reseau
+pas de connexion réseau,conseil_reseau
+internet est très lent,conseil_reseau
+je n'ai plus de réseau sur le pc,conseil_reseau
+le câble réseau ne marche pas,conseil_reseau
+impossible de me connecter au wifi,conseil_reseau
+la connexion coupe souvent,conseil_reseau
+pas d'adresse ip,conseil_reseau
+l'imprimante ne marche pas,conseil_imprimante
+bourrage papier,conseil_imprimante
+l'imprimante n'imprime pas,conseil_imprimante
+impression pâle,conseil_imprimante
+plus de toner,conseil_imprimante
+l'imprimante affiche une erreur,conseil_imprimante
+la photocopieuse est bloquée,conseil_imprimante
+les pages sortent blanches,conseil_imprimante
+le projecteur ne s'allume pas,conseil_projecteur
+pas d'image sur le datashow,conseil_projecteur
+le vidéoprojecteur n'affiche rien,conseil_projecteur
+aucun signal hdmi,conseil_projecteur
+l'image du projecteur est floue,conseil_projecteur
+comment brancher mon pc au projecteur,conseil_projecteur
+le datashow clignote rouge,conseil_projecteur
+le projecteur s'éteint tout seul,conseil_projecteur
+le pc ne démarre pas,conseil_pc
+écran bleu,conseil_pc
+l'ordinateur est lent,conseil_pc
+le poste ne s'allume pas,conseil_pc
+écran noir au démarrage,conseil_pc
+l'ordinateur redémarre tout seul,conseil_pc
+le pc est bloqué,conseil_pc
+la souris ne marche pas,conseil_pc
+la clim ne marche pas,conseil_climatiseur
+le climatiseur ne refroidit pas,conseil_climatiseur
+fuite d'eau climatiseur,conseil_climatiseur
+il fait trop chaud la clim est en panne,conseil_climatiseur
+la télécommande de la clim ne marche pas,conseil_climatiseur
+le climatiseur fait du bruit,conseil_climatiseur
+la climatisation souffle de l'air chaud,conseil_climatiseur
+il y a une application mobile,application_mobile
+télécharger l'application,application_mobile
+application android,application_mobile
+utiliser isetcare sur mon téléphone,application_mobile
+où trouver l'apk,application_mobile
+l'appli mobile sert à quoi,application_mobile
+version mobile du site,application_mobile
+où sont mes notifications,notifications
+je n'ai pas reçu de notification,notifications
+à quoi sert la cloche,notifications
+être prévenu quand ma panne est réparée,notifications
+voir mes alertes,notifications
+notification de nouvelle mission,notifications
+bonjour je suis enseignant,salutation
+salam,salutation
+hey,salutation
+bonjour à vous,salutation
+bjr,salutation
+slt,salutation
+bonjour je suis nouveau sur le site,salutation
+bonjour pouvez vous m'aider,salutation
+rebonjour,salutation
+merci bien,remerciement
+mercii,remerciement
+c'est bon merci,remerciement
+d'accord merci,remerciement
+très clair merci,remerciement
+thanks,remerciement
+merci infiniment,remerciement
+ok c'est compris merci,remerciement
+bonne fin de journée,au_revoir
+a+,au_revoir
+salut à plus tard,au_revoir
+je vous laisse au revoir,au_revoir
+à la prochaine,au_revoir
+bye bye,au_revoir
+merci au revoir,au_revoir
+il y a une panne dans ma salle,signaler_panne
+j'ai un problème avec un équipement,signaler_panne
+comment déclarer une panne,signaler_panne
+je veux faire une déclaration de panne,signaler_panne
+signaler un matériel défectueux,signaler_panne
+créer un ticket,signaler_panne
+ouvrir une réclamation,signaler_panne
+comment je fais pour signaler,signaler_panne
+nouvelle réclamation,signaler_panne
+déclarer un équipement cassé,signaler_panne
+un équipement est cassé dans la salle,signaler_panne
+je veux suivre ma demande,suivre_reclamation
+voir mes tickets,suivre_reclamation
+où est ma réclamation,suivre_reclamation
+mes réclamations,suivre_reclamation
+historique de mes demandes,suivre_reclamation
+consulter mes déclarations,suivre_reclamation
+ma réclamation a avancé ?,suivre_reclamation
+état de mon ticket,suivre_reclamation
+où en est ma panne,suivre_reclamation
+voir les réclamations envoyées,suivre_reclamation
+les statuts c'est quoi,statuts
+pourquoi ma réclamation est affectée,statuts
+en cours ça veut dire quoi,statuts
+c'est quoi clôturée,statuts
+que signifie le statut nouvelle,statuts
+quelles sont les étapes d'une réclamation,statuts
+différence entre en cours et affectée,statuts
+cycle de vie d'une réclamation,statuts
+qr code,scanner_qr
+scanner,scanner_qr
+comment scanner,scanner_qr
+étiquette qr de l'équipement,scanner_qr
+le qr code ne marche pas,scanner_qr
+lire le qr code,scanner_qr
+coller l'étiquette qr sur le matériel,scanner_qr
+où imprimer le qr code,scanner_qr
+flasher le code,scanner_qr
+modifier une réclamation,modifier_reclamation
+supprimer ma réclamation,modifier_reclamation
+je veux annuler un ticket,modifier_reclamation
+j'ai fait une erreur dans ma réclamation,modifier_reclamation
+changer ma réclamation,modifier_reclamation
+retirer une réclamation,modifier_reclamation
+éditer ma demande,modifier_reclamation
+corriger une erreur dans le ticket,modifier_reclamation
+affecter,affecter_technicien
+affectation d'un technicien,affecter_technicien
+comment donner la panne à un technicien,affecter_technicien
+choisir un technicien,affecter_technicien
+changer de technicien pour une réclamation,affecter_technicien
+assigner un technicien,affecter_technicien
+à qui confier la réparation,affecter_technicien
+envoyer un technicien sur une panne,affecter_technicien
+intervention,saisir_intervention
+comment ajouter une intervention,saisir_intervention
+saisir mon intervention,saisir_intervention
+remplir le diagnostic,saisir_intervention
+clôturer ma mission,saisir_intervention
+comment résoudre une réclamation,saisir_intervention
+je suis technicien que dois je faire,saisir_intervention
+déclarer la réparation terminée,saisir_intervention
+noter le coût d'une réparation,saisir_intervention
+maintenance,maintenance
+maintenance préventive,maintenance
+planning de maintenance,maintenance
+quand est la prochaine maintenance,maintenance
+ajouter une maintenance,maintenance
+maintenances planifiées,maintenance
+faire l'entretien d'un équipement,maintenance
+réaliser une maintenance,maintenance
+mot de passe,compte_mot_de_passe
+mot de passe oublié,compte_mot_de_passe
+modifier mon mot de passe,compte_mot_de_passe
+mon profil,compte_mot_de_passe
+changer mon email,compte_mot_de_passe
+je ne peux pas me connecter,compte_mot_de_passe
+connexion impossible,compte_mot_de_passe
+modifier mes infos,compte_mot_de_passe
+identifiants incorrects,compte_mot_de_passe
+créer un compte,creer_compte
+comment s'inscrire,creer_compte
+je veux un compte,creer_compte
+nouveau compte,creer_compte
+inscription enseignant,creer_compte
+je suis nouveau comment avoir accès,creer_compte
+comment avoir accès au site,creer_compte
+ouvrir un compte,creer_compte
+fumée,urgence
+ça brûle,urgence
+étincelles,urgence
+feu dans la salle,urgence
+un appareil prend feu,urgence
+électrocution,urgence
+un fil électrique est dénudé,urgence
+odeur de plastique brûlé,urgence
+c'est dangereux,urgence
+il y a un court circuit,urgence
+wifi,conseil_reseau
+internet,conseil_reseau
+réseau,conseil_reseau
+pas de wifi dans la salle,conseil_reseau
+internet ne marche pas,conseil_reseau
+la connexion est coupée,conseil_reseau
+le réseau est lent,conseil_reseau
+je n'arrive pas à accéder à internet,conseil_reseau
+problème de connexion,conseil_reseau
+plus d'internet au labo,conseil_reseau
+imprimante,conseil_imprimante
+imprimer,conseil_imprimante
+problème d'impression,conseil_imprimante
+papier coincé,conseil_imprimante
+l'imprimante est bloquée,conseil_imprimante
+toner vide,conseil_imprimante
+l'imprimante ne répond pas,conseil_imprimante
+je n'arrive pas à imprimer,conseil_imprimante
+photocopieuse en panne,conseil_imprimante
+projecteur,conseil_projecteur
+datashow,conseil_projecteur
+vidéoprojecteur,conseil_projecteur
+pas d'image,conseil_projecteur
+le datashow ne marche pas,conseil_projecteur
+problème de projecteur,conseil_projecteur
+projeter mon écran,conseil_projecteur
+l'écran ne s'affiche pas sur le projecteur,conseil_projecteur
+câble hdmi,conseil_projecteur
+ordinateur,conseil_pc
+pc,conseil_pc
+mon pc ne marche pas,conseil_pc
+l'ordinateur ne démarre pas,conseil_pc
+problème d'ordinateur,conseil_pc
+le pc plante,conseil_pc
+windows ne démarre pas,conseil_pc
+le clavier ne marche pas,conseil_pc
+ordinateur très lent,conseil_pc
+clim,conseil_climatiseur
+climatiseur,conseil_climatiseur
+climatisation,conseil_climatiseur
+la clim fuit,conseil_climatiseur
+pas de froid,conseil_climatiseur
+le climatiseur ne s'allume pas,conseil_climatiseur
+la clim est en panne,conseil_climatiseur
+il fait trop chaud dans la salle,conseil_climatiseur
+problème de climatisation,conseil_climatiseur
+application,application_mobile
+appli,application_mobile
+apk,application_mobile
+mobile,application_mobile
+application téléphone,application_mobile
+installer l'application,application_mobile
+isetcare sur android,application_mobile
+y a t il une app,application_mobile
+notifications,notifications
+notification,notifications
+alertes,notifications
+la cloche,notifications
+je ne reçois pas les notifications,notifications
+nouvelles notifications,notifications
+voir les messages,notifications
+être averti,notifications

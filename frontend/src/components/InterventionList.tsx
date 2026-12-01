@@ -18,7 +18,7 @@ export default function InterventionList({ items, onEdit, onDelete }: Props) {
         <li key={i.id}>
           <div className="timeline-head">
             <strong>{i.dateDebut ? formatDateTime(i.dateDebut) : 'Date inconnue'}</strong>
-            <span className="muted"> — {i.technicienNom ?? 'Technicien inconnu'}</span>
+            <span className="muted"> - {i.technicienNom ?? 'Technicien inconnu'}</span>
             {i.resultat && <span className="tag"> {i.resultat}</span>}
             {(onEdit || onDelete) && (
               <span className="row-actions" style={{ marginLeft: 'auto' }}>
